@@ -1,0 +1,3 @@
+## Some of my scripts. Rough......
+
+[Fools Tools](https://github.com/Thinstation/thinstation/tree/6.2-Stable/ts/bin)
