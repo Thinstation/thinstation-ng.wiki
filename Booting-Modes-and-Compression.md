@@ -1,5 +1,3 @@
-# ThinStation Boot Modes Overview
-
 ThinStation supports several booting modes, each with unique characteristics and use cases.
 
 ## LiveCD Mode - ** Doesn't work with Fedora kernels.
