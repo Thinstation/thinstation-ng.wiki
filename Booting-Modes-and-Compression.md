@@ -2,7 +2,7 @@
 
 ThinStation supports several booting modes, each with unique characteristics and use cases.
 
-## LiveCD Mode
+## LiveCD Mode - ** Doesn't work with Fedora kernels.
 **Description:** LiveCD mode operates similarly to many other projects. It involves an `initrd` file encapsulated in a `squashfs` archive, loaded into memory at boot. An early boot process involves creating a temporary file system (`tmpfs`) which merges with the read-only (RO) filesystem to create a read-write (RW) filesystem. The system then transitions to this new union filesystem to continue operations.
 
 **Pros:**
