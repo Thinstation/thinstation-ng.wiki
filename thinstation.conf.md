@@ -3,13 +3,7 @@ ThinStation attempts to parameterize many of the major functions available in th
 For a list of all parameters supported by an application and the general usage of those applications, please refer to the documentation for those parameters and applications on their respective websites. The list below
 will help find some of the major applications/packages used by ThinStation.
 
--   [Blackbox](http://blackboxwm.sourceforge.net/) as the Window Manager (desktop)
--   [BootSplash](http://bootsplash.org) [FAQ](http://bootsplash.org/FAQ) for the bootsplash whilst loading
 -   [BusyBox](http://busybox.net) as the major command line tool
 -   [Citrix Receiver (ICA Client)](http://support.citrix.com/product/ica/unix/)
--   [IceWM](http://www.icewm.org/) as the Window Manager (desktop)
--   [xtdesk](http://garuda.newmail.ru/xtdesk_e.dhtml) for icons etc. on the desktop (\< v2.4)
--   [idesk](http://idesk.sourceforge.net/) for icons etc. on the desktop (v 2.4 \>)
--   [NoMachine NX](http://www.nomachine.com/)
 -   [Cendio ThinLinc](http://www.cendio.com/products/thinlinc/)
 -   [RDesktoP](http://www.rdesktop.org), [man page](http://linux.die.net/man/1/rdesktop)
