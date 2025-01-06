@@ -29,9 +29,9 @@ This leads to a linear line of development:
              -> direction of development ->
 
 ### Branched development
-The above is a simple example for a **branch**. Each branch has a *unique* name refering to the newest commit in a series. In ThinStation branches are used for example to develop different major versions of the framework. That’s why you cloned a certain branch from the ThinStation repository (e.g. `5.5-Stable`). Let’s call these branches “**system branches**” for clarity’s sake.
+The above is a simple example for a **branch**. Each branch has a *unique* name refering to the newest commit in a series. In ThinStation branches are used for example to develop different major versions of the framework. That’s why you cloned a certain branch from the ThinStation repository (e.g. `7.0-Stable`). Let’s call these branches “**system branches**” for clarity’s sake.
 
-    o--o--o  5.5-Stable (a system branch)
+    o--o--o  7.0-Stable (a system branch)
 
 In addition to system branches you can create personal branches to store tuned configuration files. We will call them “**config branches**” here. A config branch starts at a certain well defined commit, typically the newest in a system branch. This reflects the fact that you based your work on top of ThinStation.
 
@@ -43,22 +43,22 @@ In addition to system branches you can create personal branches to store tuned c
 
 leads to
 
-    o--o--o  5.5-Stable
+    o--o--o  7.0-Stable
            \
             o--o  mybranch (a config branch)
 
 Note that your own “local” branching does not affect system branches at all. “Official” ThinStation development goes on, i.e. system branches continuously grow by new commits. To locally see the latest changes to ThinStation you have to “fetch” them:
 
     git fetch
-    o--o--o--o--o--o--o  5.5-Stable
+    o--o--o--o--o--o--o  7.0-Stable
            \
             o--o  mybranch
 
 In such a situation you will want to update your config branch to be based on the latest system branch commit. Git calles this a **rebase**:
 
     git checkout mybranch
-    git rebase 5.5-Stable
-    o--o--o--o--o--o--o  5.5-Stable
+    git rebase 7.0-Stable
+    o--o--o--o--o--o--o  7.0-Stable
                        \
                         o--o  mybranch
 
@@ -83,19 +83,19 @@ This could be achieved like this:
 
 1. Start by creating a new config branch (e.g. called `vbox`) on top of the latest ThinStation stable system branch.
 
-        o--o--o  5.5-Stable
+        o--o--o  7.0-Stable
                \
                  vbox
 
 2. Depending on your desktop virtualization software (VMware or VirtualBox) tune to the appropriate machine profile and make a first commit. Then develop until you are satisfied with the user facing software configuration. Make commits whenever appropriate.
 
-        o--o--o  5.5-Stable
+        o--o--o  7.0-Stable
                \
                 o--o--o--o vbox
 
 3. Now create a second config branch (e.g. called `myclient`). Switch the machine profile and test. If necessary fix remaining issues. Then commit your changed files.
 
-        o--o--o  5.5-Stable
+        o--o--o  7.0-Stable
                \
                 o--o--o--o vbox
                           \
@@ -103,7 +103,7 @@ This could be achieved like this:
 
   Which is equivalent to:
 
-        o--o--o  5.5-Stable
+        o--o--o  7.0-Stable
                \
                 o--o--o--o--o--o myclient
                           \
@@ -114,7 +114,7 @@ This could be achieved like this:
         git checkout vbox     # note the missing -b
         git add …
         git commit
-        o--o--o  5.5-Stable
+        o--o--o  7.0-Stable
                \
                 o--o--o--o--o--o myclient
                           \
