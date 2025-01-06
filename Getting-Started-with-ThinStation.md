@@ -21,7 +21,7 @@ cd thinstation-ng
 ```
 You'll always launch this before creating a new build or iso.
  
-This will take a few seconds. You will end up reading the file [`README.md`](https://github.com/Thinstation/thinstation-ng/blob/7.0-Stable/README.md). Leave the pager application by pressing `q`. 
+This will take a few minutes the first time it is run. You will end up reading the file [`README.md`](https://github.com/Thinstation/thinstation-ng/blob/7.0-Stable/README.md). Leave the pager application by pressing `q`. 
 
 Let’s move on with building your first ThinStation boot image (always as _root_ in chroot environment):
 ```
