@@ -14,7 +14,7 @@ Start up a shell window and run:
 This will clone the current stable ThinStation branch into a newly created directory `thinstation-ng`.
 
 ## Building a boot image
-Enter the [chroot](https://en.wikipedia.org/wiki/Chroot) building environment as _root_ (use **sudo** on Ubuntu):
+Enter the [chroot](https://en.wikipedia.org/wiki/Chroot) building environment as _root_ :
 ```
 cd thinstation-ng
 ./setup-chroot
