@@ -6,15 +6,15 @@ _These are my notes of the process, sans the dead-ends that I went down before f
 * Server: Dell r710, 64G RAM, RAID, XCP-NG host; managed over Xen Orchestra
 
 ### Target:
-* A VM running Linux Mint Cinnamon 20.4 and ThinLinc Terminal Server. Notes about the server [here](https://github.com/Thinstation/thinstation/wiki/Installing-ThinLinc-Server-for-a-thin-client-environment).
+* A VM running Linux Mint Cinnamon 20.4 and ThinLinc Terminal Server. Notes about the server [here](https://github.com/Thinstation/thinstation-ng/wiki/Installing-ThinLinc-Server-for-a-thin-client-environment).
 * Clients (aforementioned aging computers) booting ThinStation from a small SSD, with all ThinLinc Client options baked in, leaving no options except choosing another boot device at BIOS. 
 
 ### Steps:
 * Cloned thinstation.git per 'Getting Started.' onto my ThinkPad W53H0 (16G RAM, Core i7, OS and home on an SSD, put the Thinstation build environment on an HDD...it was a little slow. My OS is Linux Mint 19.2) [Note: as of v6.2 this takes 11.7 GB of space.]
 
-`git clone --depth 1 git://github.com/Thinstation/thinstation.git`
+`git clone --depth 1 git://github.com/Thinstation/thinstation-ng.git`
 
-`cd thinstation`
+`cd thinstation-ng`
 
 `sudo ./setup-chroot`
 
@@ -23,9 +23,9 @@ Went with the default config for the first round:
 
 `cd /build`
 
-`./build --savedir --allmodules` [added _--allmodules_ since this will be used on [real hardware](https://github.com/Thinstation/thinstation/wiki/Examples), not VM's
+`./build --savedir --allmodules` [added _--allmodules_ since this will be used on [real hardware](https://github.com/Thinstation/thinstation-ng/wiki/Examples), not VM's
 
-Per the '[Deployment Page](https://github.com/Thinstation/thinstation/wiki/Deployment#booting-with-syslinux)', 
+Per the '[Deployment Page](https://github.com/Thinstation/thinstation-ng/wiki/Deployment#booting-with-syslinux)', 
 
 `fdisk -l |grep -e "Disk /"` (my USB thumb drive is on /dev/sdc)
 
@@ -75,9 +75,9 @@ Per [ThinLinc Documentation](https://www.cendio.com/resources/docs/tag-devel/htm
 `SESSION_0_THINLINC_CONFIG_NFS_ROOT_WARNING=0`
 
 and commented out
-* ThinLinc client launches on startup, no option to close it, no access to desktop environment ([possibly this](https://github.com/Thinstation/thinstation/blob/master/ts/build/packages/xdesktop-kiosk/build/conf/50openbox)?)
+* ThinLinc client launches on startup, no option to close it, no access to desktop environment ([possibly this](https://github.com/Thinstation/thinstation-ng/blob/master/ts/build/packages/xdesktop-kiosk/build/conf/50openbox)?)
 * Server IP; there will only be one target server
-* [Update TS on client boot](https://github.com/Thinstation/thinstation/blob/master/ts/build/Documentation/README.local-install) OR ([HDUPDATE](https://github.com/Thinstation/thinstation/wiki/Using-the-hdupdate-package) (not sure which is preferable?); we may migrate to actual thin client hardware (maybe [Chromeboxes](link to chromebox hack script)?) depending on the difference in power consumption over time, but for now, I plan to acquire small (16G or less) SSD's. For our accounting class (which uses QuickBooks), I may need to leave some clients dual-booting into Windows, so I'll set a short BIOS time-out to let users choose the Windows drive if they need a desktop version of QB. NOTE: this will also make it trivial to hand out multiple TS images (e.g, one for staff and one for students), if that becomes helpful.
+* [Update TS on client boot](https://github.com/Thinstation/thinstation-ng/blob/master/ts/build/Documentation/README.local-install) OR ([HDUPDATE](https://github.com/Thinstation/thinstation-ng/wiki/Using-the-hdupdate-package) (not sure which is preferable?); we may migrate to actual thin client hardware (maybe [Chromeboxes](link to chromebox hack script)?) depending on the difference in power consumption over time, but for now, I plan to acquire small (16G or less) SSD's. For our accounting class (which uses QuickBooks), I may need to leave some clients dual-booting into Windows, so I'll set a short BIOS time-out to let users choose the Windows drive if they need a desktop version of QB. NOTE: this will also make it trivial to hand out multiple TS images (e.g, one for staff and one for students), if that becomes helpful.
 * Custom-idle; we have trouble getting our student computers turned off at the end of the day. However, I don't want to turn teachers' computers off automatically, unless at a certain time of the day (night), because they may be away from their machines for longer than the time-out I want to set for the student computers.
 
 ---
@@ -88,7 +88,7 @@ I believe I want to edit the thinstation.conf.buildtime, so I saved a copy as .o
 
 ### Local-Install
 
-(From [here](https://github.com/Thinstation/thinstation/blob/master/ts/build/Documentation/README.local-install)
+(From [here](https://github.com/Thinstation/thinstation-ng/blob/master/ts/build/Documentation/README.local-install)
 
 Back in build.conf, I added (uncommented):
 * package local-install
@@ -106,7 +106,7 @@ I tested the server (which is an NGINX server that I was able to get files onto 
 Back in build.conf, I added 
 * package xdesktop-kiosk
 
-I couldn't find much help on configuration options, but from [this page](https://github.com/Thinstation/thinstation/blob/master/ts/build/packages/xdesktop-kiosk/build/conf/50openbox), I tried 
+I couldn't find much help on configuration options, but from [this page](https://github.com/Thinstation/thinstation-ng/blob/master/ts/build/packages/xdesktop-kiosk/build/conf/50openbox), I tried 
 remove from build.conf:
 * #package xfwm4
 #package xfwm4-extra
@@ -153,11 +153,11 @@ removing (commenting) these lines from thinstation.conf.buildtime:
 
  the options set here are those that go in the [.nxs file](https://knowledgebase.nomachine.com/DT11R00186#3)
 
-I may be starting to figure this out: I found the nxclient.cfg in the build environment right [where it should have been](https://github.com/Thinstation/thinstation/blob/master/ts/build/packages/nx/etc/nx/nxclient.cfg). I'm assuming that this is like other /etc files in that it provides a template if none exists. So probably there should be a place to create a customized version of this, but I don't know where it goes. 
+I may be starting to figure this out: I found the nxclient.cfg in the build environment right [where it should have been](https://github.com/Thinstation/thinstation-ng/blob/master/ts/build/packages/nx/etc/nx/nxclient.cfg). I'm assuming that this is like other /etc files in that it provides a template if none exists. So probably there should be a place to create a customized version of this, but I don't know where it goes. 
 
 In recent NoMachine Enterprise Client installs, this corresponds with [player.cfg](https://www.nomachine.com/pdf/The_most_frequently_asked_options_for_pre-configuring_the_client_and_the_session_behavior.pdf). There are decent explanations in this doc.
 
-Also in this doc are instructions about the connection file, which is a config file saved for every connection you set up in the client. In Linux, these are stored at ~/Documents/NoMachine/. Again, this is easy to find, if you know [where](https://github.com/Thinstation/thinstation/blob/master/ts/build/packages/nx/build/conf/50nx) to look. Probably the best way to get the right options set here is to run the client from your desktop, set up a session like you want it (In my case, the connection is called "PCS Terminal Server."), then open the connection file (~/Documents/NoMachine/PCS Terminal Server.nxs), and adapt the configuration (or at least the relevant lines/sections) to 50nx in the build environment. This isn't a straightforward copy/paste, because the format in 50nx is different, but the instructions are clear. For example, in my connection file (PCS Terminal Server.nxs), I have this line in the <group name="General" > section:
+Also in this doc are instructions about the connection file, which is a config file saved for every connection you set up in the client. In Linux, these are stored at ~/Documents/NoMachine/. Again, this is easy to find, if you know [where](https://github.com/Thinstation/thinstation-ng/blob/master/ts/build/packages/nx/build/conf/50nx) to look. Probably the best way to get the right options set here is to run the client from your desktop, set up a session like you want it (In my case, the connection is called "PCS Terminal Server."), then open the connection file (~/Documents/NoMachine/PCS Terminal Server.nxs), and adapt the configuration (or at least the relevant lines/sections) to 50nx in the build environment. This isn't a straightforward copy/paste, because the format in 50nx is different, but the instructions are clear. For example, in my connection file (PCS Terminal Server.nxs), I have this line in the <group name="General" > section:
 
 > <option key="Server host" value="192.168.10.10" />
 
