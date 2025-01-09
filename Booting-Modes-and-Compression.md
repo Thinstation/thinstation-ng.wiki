@@ -1,6 +1,6 @@
 ThinStation supports several booting modes, each with unique characteristics and use cases.
 
-## LiveCD Mode - ** Doesn't work with Fedora kernels.
+## LiveCD Mode
 **Description:** LiveCD mode operates similarly to many other projects. It involves an `initrd` file encapsulated in a `squashfs` archive, loaded into memory at boot. An early boot process involves creating a temporary file system (`tmpfs`) which merges with the read-only (RO) filesystem to create a read-write (RW) filesystem. The system then transitions to this new union filesystem to continue operations.
 
 **Pros:**
@@ -14,8 +14,8 @@ ThinStation supports several booting modes, each with unique characteristics and
 - Squash lag on application launch.
 
 **How to Use:**
-1. In `build.conf`, ensure the `overlayfs` package is included.
-2. Set `initrdcmd` to `squashfs`.
+1. In `build.conf` set `initrdcmd` to `squashfs`.
+2. Optionally disable or enable `fastboot`.
 
 ## Initrd Mode
 **Description:** This mode uses a simple `initrd` approach where the entire filesystem is compressed during build and then decompressed during booting.
