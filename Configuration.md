@@ -25,7 +25,7 @@ To allow boot time configuration, enable the `netfiles` package in your `build.c
 ###  How and where to fetch the files
 There are three ways of fetching the config files:
 
-1. Over **TFTP**: By default boot images request configuration files from a subdirectory `ts5.4` of the TFTP root directory. (Settings: `NET_FILE_METHOD=tftp` in `thinstation.conf.buildtime` and `param basepath ts5.4` in `build.conf`)
+1. Over **TFTP**: By default boot images request configuration files from a subdirectory `ts7.0` of the TFTP root directory. (Settings: `NET_FILE_METHOD=tftp` in `thinstation.conf.buildtime` and `param basepath ts7.0` in `build.conf`)
 2. Over **HTTP**: This is recommended because HTTP has better performance than the other two protocols. After setting `NET_FILE_METHOD=wget` in `thinstation.conf.buildtime` boot images request configuration files from a URL specified by `param baseurl` and `param basepath` in `build.conf`. 
 
   **Example:** To request file from `http://server/conf` set `param baseurl http://server` and `param basepath conf`.
