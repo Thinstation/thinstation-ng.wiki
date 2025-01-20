@@ -20,7 +20,7 @@ To speed up booting for systems and networks that don’t require it, ThinStatio
 
 ### Enabling
 Nevertheless the *default* configuration can be overwritten at *boot* time to allow for a specialized behaviour for each thin client. These settings are delivered through the network (for exception see [[here|Configuration#Notes]]).
-To allow boot time configuration, enable the `ts-classic` package and disable `networkmanager` and `udisks-glue` packages in your `build.conf`, set `NET_FILE_ENABLED=On` in your `thinstation.conf.buildtime` and rebuild your boot image.
+To allow boot time configuration, enable the `netfiles` package in your `build.conf`, set `NET_FILE_ENABLED=On` in your `thinstation.conf.buildtime` and rebuild your boot image.
 
 ###  How and where to fetch the files
 There are three ways of fetching the config files:
