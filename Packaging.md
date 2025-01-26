@@ -104,9 +104,9 @@ SyslogIdentifier=mypackage
 WantedBy=multi-user.target
 ```
 
-Finally, create a symlink to the service file in `etc/systemd/system/multi-user.target.wants/` like
+Finally, create a symlink to the service file in `etc/systemd/system/tsinit.target.wants/` like
 
-    ln -sf ../mypackage.service etc/systemd/system/multi-user.target.wants/mypackage.service
+    ln -sf ../mypackage.service etc/systemd/system/tsinit.target.wants/mypackage.service
 
 
 If you don’t need to do any *special* initialization for your application, and you plan to launch your application as a session or a menu entry, just create a symlink to `/etc/thinstation.packages` (for GUI applications) or `/etc/thinstation.console` (for textmode applications) like this:
