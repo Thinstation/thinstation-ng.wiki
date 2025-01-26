@@ -23,7 +23,7 @@ Technically speaking, a package is a subdirectory of `/build/packages` containin
 - `etc/cmd` for session or menu startup scripts,
 - `etc/init.d` for initialization scripts,
 - `etc/systemd/system` for a service file that starts the later,
-- `etc/systemd/system/multi-user.target.wants` for a symlink to the service file,
+- `etc/systemd/system/tsinit.target.wants` for a symlink to the service file,
 - `lib` for library files,
 - `lib/menu` for menu entries,
 - `lib/icons/hicolor/scalable/apps` for scalable svg icons.
