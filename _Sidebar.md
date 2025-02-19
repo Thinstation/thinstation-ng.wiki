@@ -7,7 +7,6 @@
 - [[Booting Modes and Compression|Booting-Modes-and-Compression]]
 - [[VMWare View & Citrix ICA]]
 - [[Certificates]]
-- [[Secureboot]]
 - [[Deployment]]
 - [[Packaging]]
 - [[Machine profiles|Machine-profiles]]
