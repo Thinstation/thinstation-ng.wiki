@@ -118,7 +118,7 @@ By default all devices booting via PXE will now load your most recent ThinStatio
  - You might also need to set `FASTBOOT_URL=` in `thinstation.conf.buildtime` to point to the directory that contains this file.
 
 `#!ipxe`<br>
-`kernel ${boot-url}/thin/boot/vmlinuz splash=silent,theme:default console=tty1 LM=3`<br>
+`kernel ${boot-url}/thin/boot/vmlinuz splash=silent,theme:default console=tty1 boot_device=http`<br>
 `initrd ${boot-url}/thin/boot/initrd`<br>
 `boot `
 
