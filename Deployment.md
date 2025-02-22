@@ -67,7 +67,7 @@ The easiest and most common method of booting ThinStation from network is by usi
 **Con:** in your network a set of services (DHCP, TFTP) is required that is not trivial to set up; does not scale (work well) for lots of thin clients (the delivering server is a bottleneck)
 
 ### Prerequisites
-**Note:** DevStation includes an http server and a DNS/DHCP/Router utility that allows simple configuration of the following services
+**Note:** DevStation includes a HTTP server and a DNS/DHCP/Router utility that allows simple configuration of the following services
 #### DHCP
 PXE requires you to have a working [DHCP] service for assigning IP adresses to thin clients. In addition to that you have to configure two DHCP options for requesting thin clients:
 
