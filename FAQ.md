@@ -1,4 +1,5 @@
 ### Disclaimer
+> There is some relevant information here, but this page is severely outdated.
 
 > Neither this author nor the project contributors are in any way
 responsible for physical, financial, moral or any other type of damage
