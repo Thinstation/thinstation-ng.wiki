@@ -5,7 +5,7 @@ In order to keep the boot image small, you have to define which hardware will be
 
 
 ## What is a machine profile and how do I use it?
-Technically spoken, a machine profile is a subdirectory of `build/machine` containing the files  `module.list`, `firmware.list` (optional), `vbe_modes.list` or `package.list` (optional).
+Technically speeking, a machine profile is a subdirectory of `build/machine` containing the files  `module.list`, `firmware.list` (optional), `vbe_modes.list` or `package.list` (optional).
 
 A machine profile is used with the `machine` directive in `build.conf`. For example:
 ```
