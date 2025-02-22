@@ -69,10 +69,10 @@ The easiest and most common method of booting ThinStation from network is by usi
 ### Prerequisites
 **Note:** DevStation includes a HTTP server and a DNS/DHCP/Router utility that allows simple configuration of the following services
 #### DHCP
-PXE requires you to have a working [DHCP] service for assigning IP adresses to thin clients. In addition to that you have to configure two DHCP options for requesting thin clients:
+PXE requires you to have a working [DHCP] service for assigning IP adresses to thin clients. In addition to that you have to configure two DHCP options for the requesting thin clients:
 
-1. To tell a thin client where to boot from you have to set option number 66 to the hostname or the IP address of the TFTP file server (serving the boot loader).
-2. Each thin client has to know which file to request as a boot loader from the TFTP server. You have to set option number 67 to the exact file name of the PXE boot loader on the server.\
+1. To tell a thin client where to boot from you have to set option number 66(next-server) to the hostname or the IP address of the file server (serving the boot loader).
+2. Each thin client has to know which file to request as a boot loader from the next-server. You have to set option number 67 to the exact file name of the PXE boot loader on the server.\
 This is `boot/grub2/pxeboot.img` for BIOS mode.\
 This is `EFI/BOOT/grubx64.efi` for EFI mode.
 
