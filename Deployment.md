@@ -110,13 +110,9 @@ By default all devices booting via PXE will now load your most recent ThinStatio
 ### How to
 
 1. Build ThinStation.
-2. Copy the following files from the subdirectory `build/boot-images/grub/efi-source/boot` of you build environment into your HTTP root directory:
- - `vmlinuz` (Linux kernel)
- - `initrd` (initial ramdisk).
+2. Copy the subdirectory `build/boot-images/grub/efi-source/boot` of you build environment into your HTTP root directory:
 3. Create boot entry in your ipxe menu
-4. If you have fastboot enabled
- - Copy `lib.squash` somewhere accessible over http (can be along side `vmlinuz`),
- - You might also need to set `FASTBOOT_URL=` in `thinstation.conf.buildtime` to point to the directory that contains this file.
+4. If you have fastboot enabled, you might also need to set `FASTBOOT_URL=` in `thinstation.conf.buildtime` to points to the directory.
 
 ```#!ipxe
 
