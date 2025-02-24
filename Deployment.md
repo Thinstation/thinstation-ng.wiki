@@ -123,8 +123,8 @@ By default all devices booting via PXE will now load your most recent ThinStatio
 :ThinStation
 echo Booting ThinStation...
 set BOOT_IMAGE /boot/vmlinuz
-kernel tftp://${next-server}${BOOT_IMAGE} BOOT_IMAGE=${BOOT_IMAGE} selinux=0 console=tty1 boot_device=tftp
-initrd tftp://${next-server}/boot/initrd
+kernel http://${next-server}${BOOT_IMAGE} BOOT_IMAGE=${BOOT_IMAGE} selinux=0 console=tty1 boot_device=http
+initrd http://${next-server}/boot/initrd
 boot
 ```
 
