@@ -25,7 +25,7 @@ For example
 
     git fetch origin 7.1-Stable:7.1-Stable
     git branch --set-upstream-to=origin/7.1-Stable 7.1-Stable
-    git checkout 5.5-Stable
+    git checkout 7.1-Stable
 
 You might also need to make sure your working area is compatible with a “factory reset”. Make sure all your changes are backed-up, then nuke your checkout like this.  
 
