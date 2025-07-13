@@ -12,6 +12,7 @@
 - [[Machine profiles|Machine-profiles]]
 - [[CD to USB disk|Making bootable media on Windows]]
 - [[Persistence]]
+- [[Using-the-hdupdate-package]]
 - [[Updating ThinStation|Updating-your-repository]]
 - [[Debugging]]
 - [[FAQ]]
