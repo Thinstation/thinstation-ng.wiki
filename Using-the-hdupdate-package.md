@@ -8,7 +8,7 @@ You need a HTTP (or TFTP or SCP) server for serving the kernel `vmlinuz` and the
 Naturally *one initial* version of ThinStation **including hdupdate** needs to be installed on the thin client *before* automatic updates (carried out by hdupdate) can take place.
 
 ## How to
-1. Uncomment `package hdupdate` in `buid.conf`. Set the familiy of `HDUPDATE` variables in `thinstation.conf.buildtime` according to your configuration. For example:
+1. Uncomment `package hdupdate` in `build.conf`. Set the family of `HDUPDATE` variables in `thinstation.conf.buildtime` according to your configuration. For example:
 
         HDUPDATE_ENABLED=Y
         HDUPDATE_SERVER=172.16.0.98
