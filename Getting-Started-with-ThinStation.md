@@ -28,7 +28,7 @@ Let’s move on with building your first ThinStation boot image (always as _root
 cd /build
 ./build --savedir
 ```
-This will again take some time (up to a few minutes, depending on your system). Afterwards in the subdirectory `boot-images/grub`, you will find and ISO, and also the contents of the ISO for copying to removable media. You could now go and [[boot|Deployment]] either of these, but they probably will be of no real use to you, as the default config is very generic. Most people getting into ThinStation usually need a very specific result, so we need to edit the configs to make something tailored to your environment.
+This will again take some time (up to a few minutes, depending on your system). Afterwards in the subdirectory `boot-images/grub`, you will find an ISO, and also the contents of the ISO for copying to removable media. You could now go and [[boot|Deployment]] either of these, but they probably will be of no real use to you, as the default config is very generic. Most people getting into ThinStation usually need a very specific result, so we need to edit the configs to make something tailored to your environment.
 
 ## What’s next?
 After having seen how to build ThinStation boot images, it is time for you to adapt the configuration to your requirements. This involves
