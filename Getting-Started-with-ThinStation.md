@@ -5,7 +5,7 @@ First of all you have to set up a **[ThinStation](https://thinstation.org/) buil
 [Watch the video.](https://youtu.be/9R5eKjE618s)
 
 ## Cloning the ThinStation Git repository
-Let’s assume you chose the second option from above. Then you need a reasonably modern Linux installation with [Git](https://git-scm.com/) installed.
+Let’s assume you chose the second option from above. Then you need a Fedora Linux installation with [Git](https://git-scm.com/) installed.
 
 Start up a shell window and run:
 
