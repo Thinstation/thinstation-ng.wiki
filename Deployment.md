@@ -4,7 +4,7 @@ ThinStation 7.4 uses [GRUB][] for local media and [iPXE][] by default for DevSta
 
 1. [[CD/DVD|Deployment#booting-from-cd]] with [GRUB][].
 2. [[Removable media or internal storage|Deployment#booting-from-removable-media-or-internal-storage]] with [GRUB][].
-3. [[Network boot|Deployment#booting-from-network-via-pxe]] with [iPXE][].
+3. [[Network boot with iPXE|Deployment#booting-from-network-via-pxe]] on BIOS and x86-64 UEFI, including Secure Boot.
 
 [iPXE]: https://ipxe.org/
 
@@ -76,7 +76,7 @@ For clients explicitly using UEFI HTTP Boot, advertise the full HTTP URL to the 
 ## Booting from network via iPXE
 
 1. Build ThinStation on `7.4-Stable`.
-2. Serve the generated `build/boot-images/grub/efi-source` tree over TFTP and HTTP. From inside the build chroot, the same tree is at `/build/boot-images/grub/efi-source`.
+2. Serve the generated `build/boot-images/grub/efi-source` tree over TFTP and HTTP. From inside the build chroot, the same tree is at `/build/boot-images/grub/efi-source`. This shared build output directory contains the iPXE files under `boot/ipxe/`.
 3. Keep the files in their generated locations. In particular, `boot/ipxe/autoexec.ipxe` belongs beside the loaders under `boot/ipxe/`.
 4. Boot a client from the network. The shipped script fetches `/boot/vmlinuz` and `/boot/initrd` over HTTP. On UEFI it can use the Fedora shim at `/EFI/BOOT/BOOTX64.EFI` to verify and boot the Fedora kernel under Secure Boot.
 
