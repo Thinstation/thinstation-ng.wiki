@@ -15,12 +15,12 @@ functionality or security.
 -   Linux kernel 6.1 (this is a moving target so this info may already
     be outdated)
 -   XOrg 7.7 (moving target too).
--   Boot media: etherboot, pxe, CD, hard disk, compact flash
+-   Network boot with iPXE and local boot with GRUB from optical discs, USB drives, or internal storage.
 -   Small image size - typically 30-50 MB or larger with client side web
     browsers
 -   Support of a lot of locales (national languages)
 -   Client side web browsers - Dillo, Mozilla Firefox, Chrome.
--   Network booting using DHCP and TFTP (for etherboot and pxe)
+-   DevStation PXE uses DHCP and TFTP to start iPXE, which fetches the kernel and initrd over HTTP.
 -   Samba and NFS file access
 -   Automatic mount of client floppies, HDs, CD/DVDs, USB storage
 -   Sound on clients (if supported by the server) and client side
@@ -227,93 +227,15 @@ address-specific conf file. A few notes about this process:
 DHCP and TFTP Server configuration
 ----------------------------------
 
-ThinStation normally needs (at least) three servers to work: a DHCP, a
-TFTP server and one or more application server(s). These may very well
-be the very same computer hardware. But if you boot from local media you
-can avoid the DHCP and/or TFTP server.\
-However, if you have many clients you would probably prefere both a DHCP
-and a TFPT server to make your life easier.
-
-DO NOT INSTALL ANY SERVERS ON YOUR NETWORK UNLESS YOU ARE ALLOWED TO DO
-SO! They may conflict with existing servers on your network making you
-*very* unpopular...
+DevStation can provide DHCP, TFTP, and HTTP for iPXE network boot. When using your own servers, follow the [[network deployment guide|Deployment#booting-from-network-via-pxe]].
 
 ### DHCP
 
-A DHCP server (or "daemon" in the unix/Linux world) hands out an ip
-number for your client upon request and names the TFTP server as well as
-the name of the download directory and the client image on the TFTP
-server.
-
-Windows 2000/2003 DHCP servers works fine, but if you use a Windows NT4
-server you need Service Pack 4+ (you should have SP6 anyway).
-
-Any current Linux DHCP daemon is fine AFAIK, but you would probably
-choose [DHCP3](http://isc.org/products/DHCP/dhcp-v3.html) by
-[isc.org](http://isc.org/).\
-Paul Whittaker has a great piece on Windows 2000 and DHCP
-[here](http://diet-pc.sourceforge.net/windows/etherboot-w2k.html).\
-And there is a fine Linux guide at
-[www.Linux.org](http://www.linux.org/docs/ldp/howto/mini/DHCP/).
+Set the PXE next-server address and the boot filename for each client architecture. Send the same filename in the BOOTP `file` field and DHCP option 67. Use the signed iPXE shim for x86-64 UEFI clients with Secure Boot on or off. See [[DHCP with a separate server|Deployment#dhcp-with-a-separate-server]] for the BIOS and UEFI filenames.
 
 ### TFTP
 
-The TFTP server manages the download of the boot image to the client.\
-The TFTP server *must* support the "tsize" option when using PXE boot.
-
-Stolen directly from Paul Whittaker's
-<http://diet-pc.sourceforge.net/setup.html#tftp> (May 2003):\
-<quote>\
-If you are using a network boot loader, you must install and activate a
-TFTP service on your designated boot server. Most operating systems come
-with a TFTP server package, but it is usually not installed by default.
-
-In the case of Windows 2000 Server or Windows 2003 Server, the TFTP
-server is an integral part of the Remote Installation Services (RIS)
-package, and is difficult to use in isolation (see the [Windows 2000
-Etherboot
-HowTo](http://diet-pc.sourceforge.net/windows/etherboot-w2k.html#tftp)
-for details). Morgan Simonsen has constructed a [standalone TFTP
-server](http://www.simonsen.bz/w2k_standalone_tftp_dameon.htm) package
-based on the native W2K/W2K3 server, which is a much simpler alternative
-to installing RIS. Earlier versions of Windows lack a TFTP server; in
-such cases a third-party product such as
-[tftpd32](http://tftpd32.jounin.net/) is needed.
-
-If you intend to use PXELinux, you must use a TFTP server that supports
-the tsize option. For any PXE boot method, a TFTP server that supports
-the blksize option is highly desirable, as PXE boot loaders can make use
-of larger blocksizes for faster booting. I recommend using either the
-native Windows 2000/2003 TFTP server or
-[tftpd32](http://tftpd32.jounin.net/) on Windows, and
-[tftp-hpa](http://www.kernel.org/pub/software/network/tftp/) (usually
-the default TFTP server in recent Linux distributions) on UNIX
-platforms.
-
-To activate the TFTP server in Linux, you would typically install the
-TFTP server package (RPM, DEB, etc), set "disable=no" and
-"server\_args=-s /tftpboot" in /etc/xinetd.d/tftp and restart xinetd
-using "sh /etc/init.d/xinetd restart" or similar.
-
-Set "umask 022" to ensure world-readability.\
-</quote>
-
-The MS Windows servers come with a build-in TFTP server called "Remote
-Installation Service". However, it needs a domain controller to work,
-unless you use a
-[hack](http://www.simonsen.bz/w2k_standalone_tftp_dameon.htm) by Morgan
-Simonsen (mind you - you still need a valid MS Windows server license).
-
-An other possibility to get a small and simple combined DHCP and TFTP
-server for MS Windows is <http://tftpd32.jounin.net/> (supports "tsize"
-for PXE boot). To run it automatically as a service, use
-[FireDaemon](http://www.firedaemon.com/) (free for non-commercial
-purposes).
-
-Check out Zack Forsyth's excellent guide [Running a non-RIS TFTP server
-as a service in MS Windows
-server](http://thinstation.sourceforge.net/tftpd-service.html)
-concerning this.
+Serve the generated boot tree over TFTP so PXE clients can fetch the iPXE loader and its companion `boot/ipxe/autoexec.ipxe` script. Serve the same tree over HTTP for iPXE to fetch the kernel and initrd. See [[Booting from network via iPXE|Deployment#booting-from-network-via-ipxe]] for the build output path.
 
 ## Debugging
 
@@ -375,32 +297,20 @@ the individual client.
 
 ### My NIC does support PXE but PXE boot doesn't work
 
-If you have an early PXE implementation, it might be buggy. See
-<http://syslinux.zytor.com/wiki/index.php/Hardware_Compatibility>.
-Version 2.0 or newer is preferable. Most NIC manufacturer make update to
-the PXE bios, which may be upgraded.
-
-However, double check your DHCP/TFTPD setup and ensure that if you have
-changed the **basepath** or **basename** parameters in *build.conf* you
-have put your pxe files in the appropriate directory.
+Check that DHCP supplies the correct iPXE filename for the client architecture in both the BOOTP `file` field and option 67. Verify that the client can reach the advertised boot server, that the loader and `autoexec.ipxe` are present, and that HTTP serves the kernel and initrd. See [[Deployment#booting-from-network-via-pxe]].
 
 ### My NIC doesn't support PXE and making/buying a boot ROM for it is out of the question. Can't I just boot off a hard disk?
 
-Sure. Make a small DOS (FAT12 or FAT16) partition and use loadlin or
-[syslinux](http://syslinux.zytor.com/) to boot (loadlin is simple,
-syslinux offers more candy). See [How to install
-ThinStation](FAQ#How_to_install_ThinStation "wikilink").
+Yes. Install ThinStation to a local disk and boot with GRUB. See [[Booting from removable media or internal storage|Deployment#booting-from-removable-media-or-internal-storage]].
 
 #### How much disk space do I need then?
 
-8 to 20 megabytes if you can afford it (depending on what applications
-you load).
+Disk space depends on the generated image and the packages and local data you include.
 
 #### So little!? Couldn't I use a USB keyring or a Compact Flash Card
 instead?
 
-Yes - see Lars Karlslund's contributed [Compact Flash card + syslinux
-boot HOWTO](http://thinstation.sourceforge.net/CF-HOWTO.html).
+Yes, if your firmware can boot from the device. See [[Booting from removable media or internal storage|Deployment#booting-from-removable-media-or-internal-storage]].
 
 ### Can I boot off a CD (KNOPPIX style)?
 
@@ -424,7 +334,7 @@ Follow the instructions on that site to make a net bootable floppy.
 
 ### Can I avoid the TFTP server?
 
-Yes, but it requires booting from local media.
+Yes. Boot from local media, or use UEFI HTTP Boot on supported firmware. Standard DevStation PXE uses TFTP to start iPXE. See [[Deployment#booting-from-network-via-pxe]] for UEFI HTTP Boot setup.
 
 If you don't need any reconfiguration of ThinStation once it is built,
 you just hardwire all configuration within *thinstation.conf.buildtime*

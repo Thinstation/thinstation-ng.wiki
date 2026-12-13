@@ -97,28 +97,10 @@ By default, ThinStation will halt if you have a major error (and it doesn't know
 So, there are a couple of things that you can do to help it continue to a stage where you are able to gather the information that you need to find out what the problem is.
 
 ### Turn off the bootsplash
-Press F2 whilst the bootsplash is showing and it will disappear.
 
-But, if you want to turn off the bootsplash entirely, so that you can see ALL the messages, and you are using syslinux or pxe booting. On the kernel line of your syslinux.cfg or pxelinux.cfg you will find the parameters
+For a new build, set `param bootlogo false` in `build.conf`. To see more boot messages, also remove `quiet` and any settings that suppress messages, such as `loglevel=3` or `systemd.show_status=false`, from the existing `param kernelcmdline` line.
 
-`vga=791 splash=silent`
-
-Please remove the splash=silent parameter.  
-If you also have
-
-`console=ttyS3`
-
-please change this to
-
-`console=tty0`
-
-and then the kernel messages will be displayed on your console (rather than the bootsplash).
-
-If you are building a new image set
-
-`param bootlogo false`
-
-will do the same (and this works for the CD/iso image as well).
+For an existing image, remove `splash` and `quiet` from the kernel command line. For local boot, edit the GRUB menu entry. For iPXE network boot, edit the `kernel` line in the boot server's `boot/ipxe/autoexec.ipxe`. Leave the other boot arguments in place.
 
 ### Display more information
 Rebuild your image with

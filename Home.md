@@ -14,4 +14,4 @@ ThinStation supports a Microsoft Windows-only environment and REQUIRES NO UNIX/L
 
 ThinStation runs on ordinary PC hardware (64 bit i686 class). You may either reuse older computers or save a lot of time on workstation administration. Or both! An old Core2Duo with 2GB of RAM or better can be a perfectly useful workstation. And you don't need a hard disk - you can boot off the network and even have a silent workstation. Workstation devices (floppy/HD/CD/USB) and printers (LPT/USB) are supported.
 
-ThinStation can be booted from network (e.g. diskless) using Etherboot/PXE or from a local floppy/CD/HD/flash-disk, and prebuilt images and a Live CD are available. The thin client configuration can be local or centralized to simplify management.
+ThinStation 7.4 uses GRUB for local boot from optical discs, USB drives, and internal storage. DevStation uses iPXE by default for diskless network boot on BIOS and x86-64 UEFI, including with Secure Boot enabled. See [[Deployment]] for setup instructions. Prebuilt images and a Live CD are available. The thin client configuration can be local or centralized to simplify management.
