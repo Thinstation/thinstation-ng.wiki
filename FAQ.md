@@ -54,12 +54,7 @@ Don Cupp Jr. is lead.
 
 ### Where to get ThinStation and more information
 
-ThinStation is hosted by www.sourceforge.net as
-thinstation.sourceforge.net. You'll find two mailing lists there. You
-may download both precompiled images (for use in MS Windows-only
-environments), a fully configurable Linux version and the entire source
-for all Open Source parts.
-
+Download the [7.4.1 DevStation Installer ISO](https://www.thinstation.org/TS-7.4.1-Installer-1212.iso) or see the [ThinStation homepage](https://thinstation.org/). Source code and setup instructions are on [GitHub](https://github.com/Thinstation/thinstation-ng/tree/7.4-Stable).
 
 ### How do I change to the console?
 Please press Ctrl Alt F2.
@@ -84,24 +79,7 @@ and in your thinstation.conf.buildtime file
 
 ### network boot with a NIC with a boot ROM:
 
-A boot ROM is a small chip on your NIC.\
-If your boot ROM suppports the Intel PXE standard (most do) then use one
-of the following options
-
--   *using [PXELINUX](http://syslinux.zytor.com/wiki/index.php/PXELINUX)
-    (recommended)*
-    -   Copy the files and directories in boot-images/pxe to your TFTPD
-        root directory.
-    -   Edit the thinstation.conf to match your terminal configuration.
-    -   Add <TFTPD root dir>pxelinux.0 as the boot file to your DHCP
-        server's configuration (eg. filename=pxelinux.o in dhcpd.conf).
--   *using [etherboot](http://www.etherboot.org/)*
-    -   Copy everything from boot-images/etherboot and a
-        thinstation.conf to your TFTPD root directory.
-    -   Edit the thinstation.conf to match your terminal's
-        configuration.
-    -   Add <TFTPD root dir>thinstation.nbi as the boot file to your
-        DHCP server's configuration.
+DevStation 7.4.1 uses iPXE. Use `boot/ipxe/undionly.kpxe` for BIOS clients and `boot/ipxe/snponly-shim.efi` for x86-64 UEFI clients with Secure Boot on or off. See [[network deployment|Deployment#booting-from-network-via-pxe]] for DHCP, TFTP, and HTTP setup.
 
 ### network boot with a NIC w/o a boot ROM using a boot floppy:
 
@@ -109,7 +87,6 @@ of the following options
 
 -   You may compensate for the lack of a boot ROM on the NIC by making a
     bootable floppy.
--   Prepare everything as described above.
 -   Go to [www.rom-o-matic.net](http://www.rom-o-matic.net) and make the
     bootable floppy as explained at that site.
 -   ... or get Paolo Silvan's contributed [Universal network boot
@@ -127,47 +104,7 @@ See Alexander Heinz's excellent guide on <http://etherboot.anadex.de/>.
 
 ### boot from local storage media (hard disk, CD, Disk-on-Chip/CF...)
 
-Booting off local media gives you the choice of methods:
-
--   from a CD (isolinux)
--   from your hard drive, usb stick or cf card (syslinux)
--   from your Windows/DOS system (loadlin)
-
-Please note you do still need a TFTP/SCP/HTTP server to deliver the
-thinstation.conf file unless you have adapted the
-thinstation.conf.buildtime correctly and
-
--   make an unique image for each computer, or
--   use the STORAGE\_CONFIG\# option in thinstation.conf.buildtime and
-    have a local thinstation.conf.user directly on the media as
-    \$STORAGE\_CONFIG\#/thinstation.profile/thinstation.conf.user.
-
-***CD:***
-
-Burn the file boot-images/iso/thinstation.iso as an image (NOT a file!)
-with your favorite tool (cdrecord thinstation.iso under Linux is one
-suggestion...).
-
-***syslinux:***
-
-Copy the files in boot-images/syslinux to the storage media and run
-
-`syslinux /dev/`<device>
-
-More info on [syslinux](http://syslinux.zytor.com/faq.php)\
-Lars Karlslund has contributed a ThinStation [Compact Flash card +
-syslinux boot HOWTO](http://thinstation.sourceforge.net/CF-HOWTO.html)
-
-***loadlin:***
-
-*Outdated - left for reference.*
-
-Copy the files in boot-images/loadlin to your Windows/DOS media (only
-FAT supported) and run
-
-`ts.bat`
-
-More on [loadlin](http://en.wikipedia.org/wiki/Loadlin)
+ThinStation 7.4 uses GRUB for local media. To boot from CD or DVD, write the generated `build/boot-images/grub/thinstation-efi.iso` as a disc image. For USB drives and internal disks, follow the [[local media deployment instructions|Deployment#booting-from-removable-media-or-internal-storage]].
 
 ### PKG packages
 

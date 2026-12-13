@@ -1,14 +1,12 @@
 ## Introduction
-You have to decide which **medium** a thin client will use to load the ThinStation boot image (“deployment”). You have three options:
 
-Note - All bootloaders besides grub have been deprecated. While many of the concepts written here are still applicable, the only available bootloader is grub, and it supports all booting modes.
+ThinStation 7.4 uses [GRUB][] for local media and [iPXE][] by default for DevStation network boot.
 
-1. [[CD/DVD|Deployment#booting-from-cd]] with [GRUB][]
-2. [[Removable media or internal storage|Deployment#booting-from-removable-media-or-internal-storage]] with [GRUB][]
-3. [[Network|Deployment#booting-from-network-via-pxe]] with [GRUB][]
-4. [[Network|Deployment#booting-from-network-via-ipxe]] with [IPXE][]
+1. [[CD/DVD|Deployment#booting-from-cd]] with [GRUB][].
+2. [[Removable media or internal storage|Deployment#booting-from-removable-media-or-internal-storage]] with [GRUB][].
+3. [[Network boot|Deployment#booting-from-network-via-pxe]] with [iPXE][].
 
-[IPXE]: https://ipxe.org/
+[iPXE]: https://ipxe.org/
 
 A comparison:
 
@@ -59,68 +57,27 @@ If you plan to boot from either removable media or internal storage devices you 
 When doing a remote install, consider the local-install package or the installer package for an interactive deployment.
 
 ## Booting from network via PXE
-The easiest and most common method of booting ThinStation from network is by using [PXE](https://en.wikipedia.org/wiki/Preboot_Execution_Environment). PXE is implemented in virtually every modern networking card (including onboard devices on mainboards). Thus it is very likely that your thin client supports PXE booting.
 
-### Pros and Cons
-**Pro:** on the client side almost no setup (only BIOS/UEFI) and no storage device is required 
+DevStation 7.4.1 uses [iPXE][] for network boot. The firmware starts the iPXE loader, and iPXE fetches the ThinStation kernel and initrd over HTTP. DevStation's DNS/DHCP/Router utility configures the defaults below.
 
-**Con:** in your network a set of services (DHCP, TFTP) is required that is not trivial to set up; does not scale (work well) for lots of thin clients (the delivering server is a bottleneck)
+### DHCP with a separate server
 
-### Prerequisites
-**Note:** DevStation includes a HTTP server and a DNS/DHCP/Router utility that allows simple configuration of the following services
-#### DHCP
-PXE requires you to have a working [DHCP] service for assigning IP adresses to thin clients. In addition to that you have to configure two DHCP options for the requesting thin clients:
+Set the PXE next server (`siaddr`) to the IP address of the boot server. Set the boot filename for each client architecture.
 
-1. To tell a thin client where to boot from you have to set option number 66(next-server) to the hostname or the IP address of the file server (serving the boot loader).
-2. Each thin client has to know which file to request as a boot loader from the next-server. You have to set option number 67 to the exact file name of the PXE boot loader on the server.\
-This is `boot/grub2/pxeboot.img` for BIOS mode.\
-This is `EFI/BOOT/grubx64.efi` for EFI mode.
+| Client | Boot filename |
+| --- | --- |
+| BIOS | `boot/ipxe/undionly.kpxe` |
+| x86-64 UEFI, with Secure Boot on or off | `boot/ipxe/snponly-shim.efi` |
 
-[DHCP]: https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol
-[TFTP]: https://en.wikipedia.org/wiki/Trivial_File_Transfer_Protocol
+Send the same filename in the BOOTP `file` field and DHCP option 67. In dnsmasq, `dhcp-boot` supplies the BOOTP filename, and `dhcp-option-force=67,...` sends option 67. Use the same architecture tags for both rules. PXE DHCP requests do not identify whether Secure Boot is enabled, so use the signed shim for both UEFI modes.
 
-#### TFTP
-
-You also need to set up a [TFTP][] file service to deliver
-
-1. the PXE boot loader file (mandatory),
-2. the PXE boot loader configuration files (optional but *very common*),
-3. the Linux kernel (optional but *very common*),
-4. the initial ramdisk ([initrd](https://en.wikipedia.org/wiki/Initrd)) for system boot up (optional but *very common*) and
-5. [[boot time configuration|Configuration#boot-time-configuration]] files for ThinStation thin clients (optional but *common*).
-
-Numbers 3 and 4 from above can be delivered by HTTP or FTP servers too. This needs special configuration of GRUB that is not covered here.
-
-All of the above files need to reside in the TFTP server root directory (“TFTP root”) tree that is served to thin clients.
-
-### How to
-1. Copy all files from the following subdirectory `build/boot-images/grub/efi-source` of you build environment into your TFTP root directory.
-2. Boot your thin client via PXE.
-
-By default all devices booting via PXE will now load your most recent ThinStation boot image. 
+For clients explicitly using UEFI HTTP Boot, advertise the full HTTP URL to the same architecture-appropriate loader. If you hand out a boot filename to clients already running iPXE, match the `iPXE` DHCP user class and give those clients the URL `http://<boot-server>/boot/ipxe/autoexec.ipxe` so they receive the script instead of another copy of the loader.
 
 ## Booting from network via iPXE
-### Pros and Cons
-**Pro:** Faster then PXE when you use HTTP instead of TFTP
 
-**Con:**  in your network a set of services (DHCP, HTTP) is required that is not trivial to set up; does not scale (work well) for lots of thin clients (the delivering server is a bottleneck)
-### Prerequisites
-#### DHCP Server
-#### HTTP Server (Webserver)
-### How to
+1. Build ThinStation on `7.4-Stable`.
+2. Serve the generated `build/boot-images/grub/efi-source` tree over TFTP and HTTP. From inside the build chroot, the same tree is at `/build/boot-images/grub/efi-source`.
+3. Keep the files in their generated locations. In particular, `boot/ipxe/autoexec.ipxe` belongs beside the loaders under `boot/ipxe/`.
+4. Boot a client from the network. The shipped script fetches `/boot/vmlinuz` and `/boot/initrd` over HTTP. On UEFI it can use the Fedora shim at `/EFI/BOOT/BOOTX64.EFI` to verify and boot the Fedora kernel under Secure Boot.
 
-1. Build ThinStation.
-2. Copy the subdirectory `build/boot-images/grub/efi-source/boot` of you build environment into your HTTP root directory
-3. Create boot entry in your ipxe menu
-4. If you have fastboot enabled, you might also need to set `FASTBOOT_URL=` in `thinstation.conf.buildtime` to point to the directory
-
-```#!ipxe
-
-:ThinStation
-echo Booting ThinStation...
-set BOOT_IMAGE /boot/vmlinuz
-kernel http://${next-server}${BOOT_IMAGE} BOOT_IMAGE=${BOOT_IMAGE} selinux=0 console=tty1 boot_device=http
-initrd http://${next-server}/boot/initrd
-boot
-```
-
+If you use a separate iPXE menu, chain to the generated `boot/ipxe/autoexec.ipxe` on the ThinStation boot server. If you serve the fastboot payload from a different location, set `FASTBOOT_URL` in `thinstation.conf.buildtime` to the directory that serves `lib.squash`.

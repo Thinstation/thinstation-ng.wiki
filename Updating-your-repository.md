@@ -1,34 +1,28 @@
-After some time you will certainly want to update your clone of the ThinStation repository to include the latest  bugfixes. **Before you start** with this, you should save a copy of your `build.conf` and `thinstation.conf.*` files (or any other files you changed by intention) to a place outside the repository. 
-
-It is **highly advisable to [[use Git|Using-Git]] for managing your local changes** (e.g. on config files) instead of copying config files around.
+Update ThinStation from the host checkout. Your existing chroot, build output, and local configuration can stay in place.
 
 ## Staying within the original branch
-Let’s assume you want to stay within the [ThinStation branch](https://github.com/Thinstation/thinstation-ng/branches) you initially [[cloned|Getting-Started-with-ThinStation#cloning-the-thinstation-git-repository]].
-Then enter these lines:
 
-    cd thinstation-ng
-    ./setup-chroot
-    clean_chroot
-    exit
-    git pull
+Finish any running build and use `exit` to leave the chroot. Run Git from the host checkout as the user who owns it.
 
-This could take some time, depending on your internet connection and the activity of ThinStation development since your last update. After Git has finished you are free to reenter the chroot environment (`./setup-chroot`), restore your config files and continue development.
+For a checkout already on `7.4-Stable`, check its status and fetch the update.
+
+```bash
+cd thinstation-ng
+git status --short --branch
+git remote -v
+git fetch origin 7.4-Stable && git merge --ff-only --no-overwrite-ignore FETCH_HEAD
+```
+
+Use the remote that hosts your `7.4-Stable` branch if it is named something other than `origin`. The two Git commands fetch and fast-forward the branch without making a merge commit or replacing ignored files that overlap the update. A normal source update does not require cleaning the chroot. Existing build output and nonconflicting local edits stay in place.
+
+If Git stops because the branch has diverged or local files overlap an incoming change, review `git status` and save those files before resolving the conflict. For tracked configuration edits, make a local commit or save a copy outside the checkout. Copy any affected untracked or ignored build files you need before moving them out of the way. Then retry the update. Reenter the build environment with `sudo ./setup-chroot` when you’re ready to build.
 
 ## Changing to a newer branch
-From time to time, a new [ThinStation branch](https://github.com/Thinstation/thinstation-ng/branches) (e.g. `7.1-Stable`) emerges. If you want to jump to a  branch that was not a part of your [[original clone|Getting-Started-with-ThinStation#cloning-the-thinstation-git-repository]], you can use the following commands to do so.
 
-    git fetch origin <Branch Name>:<Branch Name>
-    git branch --set-upstream-to=origin/<Branch Name> <Branch Name>
-    git checkout <Branch Name>
+To try a different release alongside an existing build, clone it into a new directory. For example, to start a separate `7.4-Stable` checkout:
 
-For example
+```bash
+git clone --branch 7.4-Stable https://github.com/Thinstation/thinstation-ng.git thinstation-ng-7.4
+```
 
-    git fetch origin 7.1-Stable:7.1-Stable
-    git branch --set-upstream-to=origin/7.1-Stable 7.1-Stable
-    git checkout 7.1-Stable
-
-You might also need to make sure your working area is compatible with a “factory reset”. Make sure all your changes are backed-up, then nuke your checkout like this.  
-
-    cd /thinstation-ng
-    rm -rf *
-    git checkout -f
+Copy over the configuration files you need and initialize the build environment in the new directory. Keep the old directory for any previous builds and local changes.

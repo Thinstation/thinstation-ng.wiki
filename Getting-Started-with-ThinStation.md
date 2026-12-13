@@ -1,27 +1,39 @@
 ## Choosing a build environment
-First of all you have to set up a **[ThinStation](https://thinstation.org/) build environment** for boot images. You can choose between either
-* a pre-configured, dedicated Linux installation called **[[“DevStation”|DevStation setup]]** or
-* a **standard Linux installation** of Fedora. Read on for further instructions.  
-[Watch the video.](https://youtu.be/9R5eKjE618s)
+
+Choose a build environment for [ThinStation](https://thinstation.org/).
+
+- [[DevStation|DevStation-Setup]] is a preconfigured system installed from the 7.4.1 ISO.
+- A Fedora Linux host can build ThinStation directly.
+- On Windows, use Fedora Linux 44 under WSL 2.
+
+## Setting up Fedora on WSL 2
+
+From an administrator PowerShell window, install the [official Fedora WSL image](https://fedoraproject.org/misc/).
+
+```powershell
+wsl --install -d FedoraLinux-44
+```
+
+Restart Windows if prompted. If Fedora does not open automatically, launch it with `wsl -d FedoraLinux-44`. Complete Fedora’s first-run account setup, then run the clone commands below from your Linux home directory.
 
 ## Cloning the ThinStation Git repository
-Let’s assume you chose the second option from above. Then you need a Fedora Linux installation with [Git](https://git-scm.com/) installed.
 
-Start up a shell window and run:
+From a Fedora shell, install Git and clone the current stable branch.
 
-    git clone --depth 1 https://github.com/Thinstation/thinstation-ng.git
-
-This will clone the current stable ThinStation branch into a newly created directory `thinstation-ng`.
+```bash
+sudo dnf install git
+git clone --depth 1 --branch 7.4-Stable https://github.com/Thinstation/thinstation-ng.git
+```
 
 ## Building a boot image
 Enter the [chroot](https://en.wikipedia.org/wiki/Chroot) building environment as _root_ :
 ```
 cd thinstation-ng
-./setup-chroot
+sudo ./setup-chroot
 ```
 You'll always launch this before creating a new build or iso.
  
-This will take a few minutes the first time it is run. You will end up reading the file [`README.md`](https://github.com/Thinstation/thinstation-ng/blob/7.0-Stable/README.md). Leave the pager application by pressing `q`. 
+The first run may take a few minutes. See the [README](https://github.com/Thinstation/thinstation-ng/blob/7.4-Stable/README.md#getting-started) for the build steps.
 
 Let’s move on with building your first ThinStation boot image (always as _root_ in chroot environment):
 ```

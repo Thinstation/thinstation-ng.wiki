@@ -3,10 +3,11 @@ DevStation is the name of a pre-configured Linux system primarily used for build
 [Watch the video.](https://youtu.be/9R5eKjE618s)
 
 ## Where to get it
-You can obtain DevStation by downloading the installer disc ISO image at <https://www.thinstation.org/TS-7.0.0-Installer-0101.iso>.
+Download the [ThinStation 7.4.1 DevStation Installer ISO](https://www.thinstation.org/TS-7.4.1-Installer-1212.iso).
 
 ## Installing DevStation
-Allthough it is possible to install the DevStation image onto real hardware, most find it considerably faster to develop on a workstation capable of hosting multiple virtual machines (servers, clients and other network appliances).  
+Although it is possible to install the DevStation image onto real hardware, most find it considerably faster to develop on a workstation capable of hosting multiple virtual machines (servers, clients and other network appliances).
+
 [Watch the video.](https://youtu.be/9R5eKjE618s)
 ### Specifications for creating a new virtual machine
 
@@ -14,9 +15,9 @@ Option | Value
 -------|------
 Type: | Custom  
 Compatibility: | Default  
-Installer disc: | dowloaded ISO image file (see above)
+Installer disc: | downloaded ISO image file (see above)
 Guest OS: | Linux  
-Version: | Other Linux 2.6.x kernel 64-bit  
+Version: | Fedora 64-bit
 Name: | DevStation  
 Location: | Default  
 Processors: | 1   
@@ -32,7 +33,7 @@ Disk File: | Default
 
 ### Installation steps
 1. Power on virtual machine.
-2. Select “Installer for DevStation” menu option. GRUB will load a little over 100 MB into memory.
+2. Select “Installer for DevStation” menu option. GRUB will load the installer.
 3. Read all notes shown after startup. Select OK.
 4. Select Disk to use for installation. Select OK.
 5. Select native resolution of the display. Select OK.
