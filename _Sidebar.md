@@ -1,6 +1,7 @@
 # Basics
 - [Downloads](https://www.thinstation.org/downloads/)
 - [Appliance walkthrough](https://www.thinstation.org/appliance/)
+- [Support](https://www.thinstation.org/support/)
 - [[Getting Started|Getting-Started-with-ThinStation]]
 - [[Configuration]]
   - [[build.conf|build.conf]]

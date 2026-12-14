@@ -4,6 +4,8 @@ Visit the [ThinStation homepage](https://www.thinstation.org/) for an overview. 
 
 See [[Getting Started with ThinStation|Getting-Started-with-ThinStation]] for build instructions.
 
+Visit [Support](https://www.thinstation.org/support/) to contribute a fix, report a bug, or [make an optional donation](https://www.thinstation.org/support/#donate). For [custom work](https://www.thinstation.org/support/#custom-work), ThinStation maintainer Donald A. Cupp Jr. can help turn your application stack into a bootable appliance, from immutable image design and persistent storage to packaging and deployment.
+
 The outline on the right side is just a selection of topics. For all wiki pages click on “Pages”.
 
 ThinStation is a basic and small, yet very powerful, Open Source [thin client](http://en.wikipedia.org/wiki/Thin_client) operating system supporting all major connectivity protocols: [Citrix](http://citrix.com/) ICA, [Redhat](http://www.spice-space.org/) Spice, [NoMachine](http://nomachine.com/) NX, [2X](http://2x.com/) ThinClient, [Microsoft](http://microsoft.com/) Windows terminal services (RDP, via RDesktop/FreeRDP), [VMWare](http://www.vmware.com/products/horizon-view) Horizon View, [Cendio](http://cendio.com/) ThinLinc, [Tarantella](http://en.wikipedia.org/wiki/Tarantella,_Inc), [X](http://xorg.freedesktop.org/wiki/), [telnet](http://en.wikipedia.org/wiki/Telnet), [tn5250](http://en.wikipedia.org/wiki/Tn5250), [VMS](http://en.wikipedia.org/wiki/OpenVMS) terminal and [SSH](http://en.wikipedia.org/wiki/Secure_Shell) (No special configuration of the application servers is needed to use ThinStation).
