@@ -1,6 +1,8 @@
 Welcome to the ThinStation wiki! 
 
-Please have a look at the [ThinStation homepage](http://thinstation.org/) and then review  [[Getting Started with ThinStation|Getting Started with ThinStation]].
+Visit the [ThinStation homepage](https://www.thinstation.org/) for an overview. Find the Installer ISO and source release on [Downloads](https://www.thinstation.org/downloads/), or follow the [appliance walkthrough](https://www.thinstation.org/appliance/) to package an application as a bootable image.
+
+See [[Getting Started with ThinStation|Getting-Started-with-ThinStation]] for build instructions.
 
 The outline on the right side is just a selection of topics. For all wiki pages click on “Pages”.
 

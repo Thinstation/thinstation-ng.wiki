@@ -3,7 +3,7 @@ DevStation is the name of a pre-configured Linux system primarily used for build
 [Watch the video.](https://youtu.be/9R5eKjE618s)
 
 ## Where to get it
-Download the [ThinStation 7.4.1 DevStation Installer ISO](https://www.thinstation.org/TS-7.4.1-Installer-1212.iso).
+Get the DevStation Installer ISO from the [ThinStation Downloads page](https://www.thinstation.org/downloads/).
 
 ## Installing DevStation
 Although it is possible to install the DevStation image onto real hardware, most find it considerably faster to develop on a workstation capable of hosting multiple virtual machines (servers, clients and other network appliances).
